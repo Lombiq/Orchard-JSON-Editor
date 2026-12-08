@@ -3,14 +3,16 @@
 @model Lombiq.JsonEditor.ViewModels.EditJsonFieldViewModel
 
 @{
-    var settings = Model.PartFieldDefinition.GetSettings<JsonFieldSettings>();
+    if (Model.PartFieldDefinition is not { } definition) { return; }
+
+    var settings = definition.GetSettings<JsonFieldSettings>();
     var options = string.IsNullOrWhiteSpace(settings.JsonEditorOptions)
         ? JsonEditorOptions.GetSample(T)
         : JsonSerializer.Deserialize<JsonEditorOptions>(settings.JsonEditorOptions) ?? JsonEditorOptions.GetSample(T);
 }
 
 <div class="form-group">
-    <label class="form-label">@Model.PartFieldDefinition.DisplayName()</label>
+    <label class="form-label">@definition.DisplayName()</label>
     <json-editor
         json="@Model.Value"
         options="@options"

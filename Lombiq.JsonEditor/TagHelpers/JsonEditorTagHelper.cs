@@ -13,16 +13,16 @@ public class JsonEditorTagHelper : TagHelper
     private readonly IShapeFactory _shapeFactory;
 
     [HtmlAttributeName("content")]
-    public object Content { get; set; }
+    public object? Content { get; set; }
 
     [HtmlAttributeName("json")]
-    public string SerializedJson { get; set; }
+    public string? SerializedJson { get; set; }
 
     [HtmlAttributeName("options")]
     public JsonEditorOptions Options { get; set; } = new();
 
     [HtmlAttributeName("name")]
-    public string InputName { get; set; }
+    public string? InputName { get; set; }
 
     public JsonEditorTagHelper(IDisplayHelper displayHelper, IShapeFactory factory)
     {

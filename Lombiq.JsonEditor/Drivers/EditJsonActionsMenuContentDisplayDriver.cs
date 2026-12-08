@@ -21,7 +21,7 @@ public sealed class EditJsonActionsMenuContentDisplayDriver : ContentDisplayDriv
         _hca = hca;
     }
 
-    public override async Task<IDisplayResult> DisplayAsync(ContentItem model, BuildDisplayContext context) =>
+    public override async Task<IDisplayResult?> DisplayAsync(ContentItem model, BuildDisplayContext context) =>
         await _authorizationService.AuthorizeAsync(_hca.HttpContext?.User, CommonPermissions.EditContent, model)
             ? Initialize<ContentItemViewModel>("Content_EditJsonActions", viewModel =>
                     viewModel.ContentItem = model.ContentItem)

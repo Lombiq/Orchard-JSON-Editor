@@ -30,7 +30,7 @@ public sealed class JsonFieldSettingsDriver : ContentPartFieldDefinitionDisplayD
 
         try
         {
-            JsonNode.Parse(settings.JsonEditorOptions).ToObject<JsonEditorOptions>();
+            JsonNode.Parse(settings.JsonEditorOptions!).ToObject<JsonEditorOptions>();
             context.Builder.WithSettings(settings);
         }
         catch (JsonException)

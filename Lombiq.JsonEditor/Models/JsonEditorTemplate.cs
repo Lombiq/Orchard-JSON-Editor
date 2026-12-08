@@ -5,20 +5,20 @@ public class JsonEditorTemplate
     /// <summary>
     /// Gets or sets the template name.
     /// </summary>
-    public string Text { get; set; }
+    public required string Text { get; set; }
 
     /// <summary>
     /// Gets or sets the template tooltip message.
     /// </summary>
-    public string Title { get; set; }
+    public required string Title { get; set; }
 
     /// <summary>
     /// Gets or sets the template technical name.
     /// </summary>
-    public string Field { get; set; }
+    public required string Field { get; set; }
 
     /// <summary>
     /// Gets or sets the content to be inserted.
     /// </summary>
-    public object Value { get; set; }
+    public required object Value { get; set; }
 }
