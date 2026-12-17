@@ -13,7 +13,7 @@ public class JsonEditorOptions
 
     /// <summary>
     /// Gets or sets a value indicating whether Unicode characters are escaped and displayed as their hexadecimal code
-    /// (like \u260E) instead of of the character itself (like ☎).
+    /// (like \u260E) instead of the character itself (like ☎).
     /// </summary>
     public bool EscapeUnicode { get; set; }
 
@@ -54,13 +54,13 @@ public class JsonEditorOptions
     /// have, like required properties or the type that a value must have. See http://json-schema.org/ for more
     /// information.
     /// </summary>
-    public object Schema { get; set; }
+    public object? Schema { get; set; }
 
     /// <summary>
     /// Gets or sets schemas that are referenced using the $ref property from the JSON schema that are set in the schema
     /// option, the object structure in the form of {reference_key: schemaObject}.
     /// </summary>
-    public object SchemaRefs { get; set; }
+    public object? SchemaRefs { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether a search box in the upper right corner of the JSONEditor is enabled.
@@ -75,9 +75,9 @@ public class JsonEditorOptions
 
     /// <summary>
     /// Gets or sets the array of templates that will appear in the context menu, Each template is a json object
-    /// pre-created that can be added as a object value to any node in your document.
+    /// pre-created that can be added as an object value to any node in your document.
     /// </summary>
-    public IEnumerable<JsonEditorTemplate> Templates { get; set; }
+    public IEnumerable<JsonEditorTemplate>? Templates { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether sorting of arrays and object properties is enabled. Only applicable for
@@ -86,7 +86,7 @@ public class JsonEditorOptions
     public bool EnableSort { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether filtering, sorting, and transforming JSON using a JMESPath query is
+    /// Gets or sets a value indicating whether filtering, sorting, and transforming JSON using a JSONPath query is
     /// enabled. Only applicable for mode 'tree'.
     /// </summary>
     public bool EnableTransform { get; set; } = true;

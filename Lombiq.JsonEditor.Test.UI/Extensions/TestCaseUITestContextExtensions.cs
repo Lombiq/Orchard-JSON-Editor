@@ -1,9 +1,9 @@
 using Atata;
+using Lombiq.HelpfulLibraries.Common.Utilities;
 using Lombiq.Tests.UI.Extensions;
 using Lombiq.Tests.UI.Services;
 using OpenQA.Selenium;
 using Shouldly;
-using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 
 namespace Lombiq.JsonEditor.Tests.UI.Extensions;
@@ -140,12 +140,11 @@ public static class TestCaseUITestContextExtensions
     private static void TestCodeStyleMode(this UITestContext context)
     {
         // This field is hidden, but its content reflects what's in the editor.
-        var editorContent = JsonNode
-            .Parse(context.Get(By.XPath("//input[@class='jsonEditor__input']").OfAnyVisibility())
-            .GetValue());
+        var json = context.Get(By.XPath("//input[@class='jsonEditor__input']").OfAnyVisibility()).GetValue();
+        JsonHelpers.TryParse(json, out var editorContent).ShouldBeTrue($"Failed to parse JSON \"{json}\".");
 
-        ((string)editorContent["printThese"][0]).ShouldBe(HelloValue);
-        ((string)editorContent["printThese"][1]).ShouldBe(WorldValue);
-        ((string)editorContent[TestField]).ShouldBe(TestValue);
+        ((string?)editorContent?["printThese"]?[0]).ShouldBe(HelloValue);
+        ((string?)editorContent?["printThese"]?[1]).ShouldBe(WorldValue);
+        ((string?)editorContent?[TestField]).ShouldBe(TestValue);
     }
 }

@@ -91,11 +91,11 @@ public sealed class AdminController : Controller
     [ValidateAntiForgeryToken]
     [HttpPost, ActionName(nameof(Edit))]
     public async Task<IActionResult> EditPost(
-        string contentItemId,
-        string json,
-        string returnUrl,
-        [Bind(Prefix = "submit.Publish")] string submitPublish,
-        [Bind(Prefix = "submit.Save")] string submitSave)
+        string? contentItemId,
+        string? json,
+        string? returnUrl,
+        [Bind(Prefix = "submit.Publish")] string? submitPublish,
+        [Bind(Prefix = "submit.Save")] string? submitSave)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
 
@@ -141,10 +141,10 @@ public sealed class AdminController : Controller
     private Task<bool> CanEditAsync(ContentItem contentItem) =>
         _authorizationService.AuthorizeAsync(User, CommonPermissions.EditContent, contentItem);
 
-    private Task<IActionResult> UpdateContentAsync(ContentItem contentItem, bool isDraft) =>
+    private Task<IActionResult?> UpdateContentAsync(ContentItem contentItem, bool isDraft) =>
         PostContentAsync(contentItem, isDraft);
 
-    private static bool IsContinue(string submitString) =>
+    private static bool IsContinue(string? submitString) =>
         submitString?.EndsWithOrdinalIgnoreCase("AndContinue") == true;
 
     private static string GetName(ContentItem contentItem) =>
@@ -155,7 +155,7 @@ public sealed class AdminController : Controller
     // Based on the OrchardCore.Contents.Controllers.ApiController.Post action that was deleted in
     // https://github.com/OrchardCMS/OrchardCore/commit/d524386b2f792f35773324ae482247e80a944266 to replace with minimal
     // APIs that can't be reused the same way.
-    private async Task<IActionResult> PostContentAsync(ContentItem model, bool draft)
+    private async Task<IActionResult?> PostContentAsync(ContentItem model, bool draft)
     {
         // It is really important to keep the proper method calls order with the ContentManager
         // so that all event handlers gets triggered in the right sequence.
@@ -218,7 +218,7 @@ public sealed class AdminController : Controller
         return result;
     }
 
-    private ActionResult CheckContentValidationResult(ContentValidateResult result)
+    private ActionResult? CheckContentValidationResult(ContentValidateResult result)
     {
         if (!result.Succeeded)
         {

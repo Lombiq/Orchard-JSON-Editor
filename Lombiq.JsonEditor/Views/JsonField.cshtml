@@ -2,7 +2,9 @@
 @model Lombiq.JsonEditor.ViewModels.DisplayJsonFieldViewModel
 
 @{
-    var name = (Model.PartFieldDefinition.PartDefinition.Name + Model.PartFieldDefinition.Name).ToCamelCase();
+    if (Model.PartFieldDefinition is not { } definition) { return; }
+
+    var name = (definition.PartDefinition.Name + definition.Name).ToCamelCase();
     var safeJson = JsonNode.Parse(Model.Value ?? "{}")?.ToString() ?? "{}";
 }
 
